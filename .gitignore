@@ -1,0 +1,19 @@
+# Never commit customer/order-level data or secrets.
+data/*
+!data/.gitkeep
+local_output/
+private*/
+*.csv
+*.parquet
+*.duckdb
+*.db
+*.wal
+*.pbix
+*.pbit
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+.ipynb_checkpoints/
+.venv/
