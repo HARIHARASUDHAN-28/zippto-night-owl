@@ -67,7 +67,7 @@ else:
     cards[1].metric("Repeat customers",f"{100*r.repeat_rate:.2f}%")
     cards[2].metric("On-time delivery",f"{100*r.on_time_pct:.2f}%")
     st.caption("Repeat rate is distinct customers with ≥2 delivered orders within the selected slice. Select Night for night repeat rate.")
-overview,unit,experiment,quality=st.tabs(["Business overview","Unit economics","Experiment","Data quality"])
+overview,unit,experiment,quality,bonus_tab,ask_tab=st.tabs(["Business overview","Unit economics","Experiment","Data quality","Bonus insights","Ask the Data"])
 with overview:
     st.subheader("Orders across cities and hour bands")
     a,b=st.columns(2)
@@ -115,3 +115,40 @@ with quality:
     st.write(f"UTC raw rows: {audit['raw_utc_rows']:,}; normalized city rows: {audit['city_rows_standardized']:,}; refund records: {audit['refund_rows']:,}; unmatched refunds: {audit['unmatched_refund_rows']:,}.")
     st.write(f"Enabled store-nights: {audit['store_nights']:,}; zero-order store-nights: {audit['zero_order_store_nights']:,}.")
     st.caption("Public aggregates only; no customer or order identifiers. See the repository for reproducible cleaning and analysis.")
+
+with bonus_tab:
+    bonus=json.loads((ROOT/"bonus.json").read_text())
+    st.subheader("Do night users place more day orders?")
+    st.caption("All 42,000 assigned users; cohort defined by whether the user purchased at night after launch. This is descriptive, not causal.")
+    behavior=pd.DataFrame(bonus["day_behavior"])
+    st.dataframe(behavior,hide_index=True)
+    st.write("Post-launch daytime orders per assigned user are nearly identical in the two cohorts.")
+    itt=bonus["day_itt"]
+    st.write(f"Randomized free-delivery effect on day orders/user: {itt['difference']:+.3f} (95% CI {itt['ci_low']:+.3f} to {itt['ci_high']:+.3f}; p={itt['p_value']:.3f}). No statistically clear effect.")
+    st.subheader("4-week night demand forecast")
+    f=bonus["forecast"]
+    a,b=st.columns(2)
+    a.metric("Weekly forecast",f"{f['future'][0]['orders']:,}")
+    b.metric("Next 4 weeks",f"{f['total_4_weeks']:,}")
+    hist=pd.DataFrame(f["history"]).assign(series="Actual")
+    future=pd.DataFrame(f["future"]).assign(series="Forecast")
+    combined=pd.concat([hist,future],ignore_index=True)
+    fc=alt.Chart(combined).mark_line(point=True).encode(x=alt.X("week:O",title="Dataset week"),y=alt.Y("orders:Q",title="Delivered night orders",scale=alt.Scale(zero=False)),color="series:N",tooltip=["week","orders","series"])
+    st.altair_chart(fc.properties(height=280),use_container_width=True)
+    st.dataframe(future[["week","orders","low","high"]],hide_index=True)
+    st.dataframe(pd.DataFrame(f["backtests"]).T.reset_index(names="model"),hide_index=True)
+    st.caption(f"Best one-step rolling backtest by MAE: {f['model']}. Weeks 17–20 are 23 Nov–20 Dec 2026, relative to the data cutoff. Low/high = forecast ± backtest MAE, illustrative only (not a calibrated prediction interval). Only eight observed weeks; not suitable for long-term extrapolation.")
+with ask_tab:
+    from ask_data import answer
+    st.subheader("Ask the Data")
+    st.caption("Rule-based natural-language lookup. Reads public aggregate metrics only; no LLM, external API, or personal data.")
+    st.markdown("Try: **How many night orders in Bengaluru?** · **Night margin in Hyderabad** · **Forecast next 4 weeks** · **Free delivery lift**")
+    if "questions_history" not in st.session_state: st.session_state.questions_history=[]
+    for message in st.session_state.questions_history:
+        with st.chat_message(message["role"]): st.markdown(message["text"])
+    question=st.chat_input("Ask about an aggregate metric",key="bonus_ask")
+    if question:
+        result=answer(question,cube,answers,audit,bonus)
+        st.session_state.questions_history += [{"role":"user","text":question},{"role":"assistant","text":result}]
+        with st.chat_message("user"): st.markdown(question)
+        with st.chat_message("assistant"): st.markdown(result)

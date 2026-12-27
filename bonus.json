@@ -1,0 +1,104 @@
+{
+  "day_behavior": [
+    {
+      "cohort": "No night purchase",
+      "users": 33032,
+      "pre_day_orders_per_user": 3.399128118188423,
+      "post_day_orders_per_user": 3.437303221118915,
+      "day_order_conversion_pct": 86.61903608621942
+    },
+    {
+      "cohort": "Night purchaser",
+      "users": 8968,
+      "pre_day_orders_per_user": 3.4539473684210527,
+      "post_day_orders_per_user": 3.4391168599464765,
+      "day_order_conversion_pct": 86.30686886708297
+    }
+  ],
+  "day_itt": {
+    "free": 3.4539292823964356,
+    "control": 3.421299397186872,
+    "difference": 0.03262988520956345,
+    "ci_low": -0.02597754694935544,
+    "ci_high": 0.09123731736848234,
+    "p_value": 0.2751700305902763
+  },
+  "forecast": {
+    "history": [
+      {
+        "week": 9,
+        "orders": 3946
+      },
+      {
+        "week": 10,
+        "orders": 3766
+      },
+      {
+        "week": 11,
+        "orders": 3791
+      },
+      {
+        "week": 12,
+        "orders": 3560
+      },
+      {
+        "week": 13,
+        "orders": 3538
+      },
+      {
+        "week": 14,
+        "orders": 3637
+      },
+      {
+        "week": 15,
+        "orders": 3567
+      },
+      {
+        "week": 16,
+        "orders": 3538
+      }
+    ],
+    "future": [
+      {
+        "week": 17,
+        "orders": 3538,
+        "low": 3483,
+        "high": 3593
+      },
+      {
+        "week": 18,
+        "orders": 3538,
+        "low": 3483,
+        "high": 3593
+      },
+      {
+        "week": 19,
+        "orders": 3538,
+        "low": 3483,
+        "high": 3593
+      },
+      {
+        "week": 20,
+        "orders": 3538,
+        "low": 3483,
+        "high": 3593
+      }
+    ],
+    "model": "Last week",
+    "backtests": {
+      "Last week": {
+        "mae": 55.0,
+        "rmse": 63.29691935631623
+      },
+      "Recent 4-week mean": {
+        "mae": 89.125,
+        "rmse": 120.57375854637691
+      },
+      "Expanding mean": {
+        "mae": 149.67797619047622,
+        "rmse": 158.30123269743066
+      }
+    },
+    "total_4_weeks": 14152
+  }
+}
