@@ -1,9 +1,11 @@
-# Never commit customer/order-level data or secrets.
-data/*
-!data/.gitkeep
+# Do not commit raw or row-level datasets, private files, or secrets.
+data/
 local_output/
 private*/
 *.csv
+!public_aggregate.csv
+!experiment.csv
+!experiment_weekly.csv
 *.parquet
 *.duckdb
 *.db

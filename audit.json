@@ -1,0 +1,29 @@
+{
+  "raw_rows": 340249,
+  "raw_exact_duplicate_rows": 1133,
+  "raw_utc_rows": 102224,
+  "raw_test_rows": 917,
+  "raw_promo_missing": 280899,
+  "raw_delivery_minutes_missing": 18921,
+  "after_test_removal": 339332,
+  "exact_duplicates_removed_after_tests": 1127,
+  "after_exact_dedup": 338205,
+  "city_rows_standardized": 102007,
+  "utc_converted_after_exact_dedup": 101790,
+  "normalized_duplicate_ids_removed": 2558,
+  "duplicates_removed": 3685,
+  "clean_rows_all_statuses": 335647,
+  "remaining_duplicate_ids": 0,
+  "remaining_test_rows": 0,
+  "status_counts": {
+    "DELIVERED": 316981,
+    "REFUNDED": 10005,
+    "CANCELLED": 8661
+  },
+  "refund_rows": 10005,
+  "unmatched_refund_rows": 0,
+  "delivered_clean": 316981,
+  "zero_order_store_nights": 0,
+  "store_nights": 896,
+  "total_night_store_cost": 2060800.0
+}
